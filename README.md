@@ -1,87 +1,29 @@
-# Welcome to React Router!
+# React Router v7 - Trailing Slash Anchor Bug
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Demonstrates a bug in React Router v7 where navigating back from anchor tags on routes with trailing slashes causes infinite revalidation loops.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## The Bug
 
-## Features
+**Steps**: Navigate to route with trailing slash → Click anchor link → Press browser back button  
+**Result**: Application crashes or infinite revalidation loop
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Setup
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+## Reproduce
 
-## Building for Production
+1. Navigate to `http://localhost:5174/test-loop/`
+2. Click any anchor link (red or green)
+3. Press browser back button
+4. Observe infinite revalidation in console
 
-Create a production build:
+**Tech Stack**: React Router v7.12.0, React v19.2.3, Vite v7.1.7, TypeScript v5.9.2
 
-```bash
-npm run build
-```
+## Key Files
 
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+- `app/root.tsx` - Enforces trailing slashes via loader redirect
+- `app/routes/test-loop.tsx` - Test route with anchor links and loader logging
